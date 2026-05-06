@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGC Creators — Transforme seu celular em uma máquina de faturar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0D0D0D;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .coral  { color: #E8947A; }
+    .teal   { color: #6FD4D2; }
+    .pink   { color: #F2A7C3; }
+
+    .section-badge {
+      background: #2A2A2A;
+      color: rgba(255,255,255,0.65);
+      border-radius: 100px;
+      padding: 7px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255,255,255,0.09);
+      letter-spacing: 0.2px;
+    }
+
+    .section-badge-light {
+      background: rgba(0,0,0,0.09);
+      color: rgba(26,26,26,0.6);
+      border-radius: 100px;
+      padding: 7px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 22px;
+    }
+
+    /* pill CTA button */
+    .btn-cta {
+      background: linear-gradient(135deg, #D27B9A 0%, #C96A85 100%);
+      border-radius: 100px;
+      padding: 15px 32px;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(210,123,154,0.45);
+    }
+    .btn-cta .arrow {
+      background: rgba(255,255,255,0.22);
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SECTION CARD (light floating island)
+    ============================================================ */
+    .section-card {
+      background: #F5F0EE;
+      border-radius: 32px;
+      margin: 0 36px;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+      color: #1A1A1A;
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .scroll-left, .scroll-right, .scroll-bottom, .scroll-top, .scroll-fade {
+      opacity: 0;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .scroll-left   { transform: translateX(-44px); }
+    .scroll-right  { transform: translateX(44px); }
+    .scroll-bottom { transform: translateY(44px); }
+    .scroll-top    { transform: translateY(-44px); }
+    .scroll-fade   { transform: scale(0.96); }
+
+    .scroll-left.ativo,
+    .scroll-right.ativo,
+    .scroll-bottom.ativo,
+    .scroll-top.ativo,
+    .scroll-fade.ativo { opacity: 1; transform: none; }
+
+    /* ============================================================
+       SECTION 1 — HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      padding: 0 80px 80px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* decorative large bg text */
+    .deco-big {
+      position: absolute;
+      font-size: 220px;
+      font-weight: 900;
+      color: #1A1A1A;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      letter-spacing: -6px;
+    }
+
+    .hero-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .hero-logo .dot { color: #E8947A; }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* LEFT */
+    .hero-left h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin-bottom: 24px;
+    }
+
+    .hero-left p {
+      color: rgba(255,255,255,0.68);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 38px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-icon-circle {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: #1C1C1C;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    /* RIGHT */
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-shape-bg {
+      position: absolute;
+      width: 520px; height: 520px;
+      background: #F0C4A0;
+      border-radius: 50%;
+      right: -120px; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.22;
+      filter: blur(70px);
+      pointer-events: none;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      z-index: 1;
+      width: 400px; height: 500px;
+    }
+
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 260px 260px 180px 180px;
+      display: block;
+    }
+
+    /* stickers */
+    .sticker {
+      position: absolute;
+      z-index: 3;
+      background: #fff;
+      border-radius: 18px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1A1A1A;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .sticker .e { font-size: 18px; }
+    .sticker.s1 { top: 28px; left: -20px; }
+    .sticker.s2 { top: 60px; right: -48px; }
+    .sticker.s3 { top: 50%; left: -56px; transform: translateY(-50%); }
+    .sticker.s4 { bottom: 70px; right: -52px; }
+
+    /* ============================================================
+       MARQUEE
+    ============================================================ */
+    .marquee-wrapper {
+      overflow: hidden;
+    }
+    .marquee-wrapper.pink-bg  { background: #F2C0D0; }
+    .marquee-wrapper.dark-bg  { background: #161616; }
+
+    .marquee-row { display: flex; padding: 11px 0; }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      animation: mq-left 22s linear infinite;
+    }
+    .marquee-track.rev { animation: mq-right 22s linear infinite; }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 28px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      color: #C96A85;
+      letter-spacing: 0.3px;
+    }
+    .marquee-item.teal-text { color: #3DBCBA; }
+
+    .mq-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #C96A85;
+      flex-shrink: 0;
+    }
+    .mq-dot.teal-dot { background: #3DBCBA; }
+
+    @keyframes mq-left  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+    /* ============================================================
+       SECTION 2 — DOR
+    ============================================================ */
+    #dor { padding: 80px 0 0; }
+
+    .dor-icon-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .dark-pill-icon {
+      background: #1A1A1A;
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+
+    .brand-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      background: #1A1A1A;
+      color: rgba(255,255,255,0.8);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dor-title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 50px;
+      color: #1A1A1A;
+    }
+
+    .dor-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .dor-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+    }
+
+    .dor-card-icon {
+      background: #1A1A1A;
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .dor-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1A1A1A;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SECTION 3 — TRANSIÇÃO (amplification)
+    ============================================================ */
+    #transicao {
+      padding: 100px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-stack {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .avatar-stack img {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 3px solid #0D0D0D;
+      margin-left: -12px;
+      object-fit: cover;
+    }
+    .avatar-stack img:first-child { margin-left: 0; }
+
+    .trans-logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 24px;
+    }
+
+    .trans-title {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.12;
+      max-width: 820px;
+      margin: 0 auto 22px;
+      letter-spacing: -1.2px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #E8947A 0%, #6FD4D2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .trans-sub {
+      color: rgba(255,255,255,0.62);
+      font-size: 18px;
+      max-width: 640px;
+      margin: 0 auto 56px;
+      line-height: 1.72;
+    }
+
+    /* gallery scroll */
+    .gallery-scroll { overflow: hidden; margin: 0 -80px; }
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      animation: gallery-slide 28s linear infinite;
+      width: max-content;
+      padding: 0 80px;
+    }
+    .gallery-item {
+      width: 220px; height: 320px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1A1A1A;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+    }
+    @keyframes gallery-slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTION 4 — O QUE É O PRODUTO
+    ============================================================ */
+    #produto {
+      padding: 100px 80px;
+    }
+
+    .produto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .produto-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.9px;
+      margin-bottom: 20px;
+    }
+
+    .produto-sub {
+      color: rgba(255,255,255,0.62);
+      font-size: 17px;
+      line-height: 1.72;
+      margin-bottom: 38px;
+    }
+
+    .benefit-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .benefit-card {
+      background: #1E1E1E;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .benefit-check {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E8947A, #D27B9A);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 13px;
+      font-weight: 700;
+    }
+
+    .benefit-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.5;
+    }
+
+    /* phone mockup */
+    .produto-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .phone-mockup {
+      width: 252px; height: 510px;
+      background: #1A1A1A;
+      border-radius: 42px;
+      border: 6px solid #2C2C2C;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 44px 88px rgba(0,0,0,0.55);
+    }
+
+    .phone-mockup img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 12px; left: 50%;
+      transform: translateX(-50%);
+      width: 76px; height: 20px;
+      background: #0D0D0D;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    /* rotating badge */
+    .badge-rotat {
+      position: absolute;
+      top: -28px; right: -28px;
+      width: 118px; height: 118px;
+      z-index: 2;
+    }
+    .badge-rotat svg {
+      animation: spin 12s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       SECTION 5 — DIFERENCIAIS
+    ============================================================ */
+    #diferenciais { padding: 80px 0 0; }
+
+    .dif-top-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .dif-icon-box {
+      width: 48px; height: 48px;
+      background: #1A1A1A;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .dif-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.22;
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 16px;
+      color: #1A1A1A;
+    }
+
+    .dif-sub {
+      font-size: 17px;
+      color: rgba(26,26,26,0.62);
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 50px;
+      line-height: 1.65;
+    }
+
+    .dif-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .dif-card {
+      border-radius: 26px;
+      padding: 34px 28px 0;
+      overflow: hidden;
+    }
+    .dif-card.c-blue  { background: #C8E8F0; }
+    .dif-card.c-peach { background: #F5D5C0; }
+    .dif-card.c-pink  { background: #F5C0D5; }
+
+    .dif-card-icon { font-size: 28px; margin-bottom: 16px; }
+
+    .dif-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1A1A1A;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .dif-card-img {
+      border-radius: 14px 14px 0 0;
+      overflow: hidden;
+      height: 150px;
+    }
+    .dif-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+
+    /* ============================================================
+       SECTION 6 — MÉTRICAS (prova social)
+    ============================================================ */
+    #metricas { padding: 80px 36px 0; }
+
+    .metricas-inner {
+      background: #F5F0EE;
+      border-radius: 32px;
+      padding: 68px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      color: #1A1A1A;
+    }
+
+    .met-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .avatars-h {
+      display: flex;
+    }
+    .avatars-h img {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: 3px solid #F5F0EE;
+      margin-left: -14px;
+      object-fit: cover;
+    }
+    .avatars-h img:first-child { margin-left: 0; }
+
+    .met-left h3 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .met-right h2 {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* ============================================================
+       SECTION — MARCAS PARCEIRAS
+    ============================================================ */
+    #marcas {
+      padding: 52px 0 60px;
+    }
+
+    .marcas-header {
+      text-align: center;
+      padding: 0 80px;
+      margin-bottom: 36px;
+    }
+
+    .marcas-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 10px;
+    }
+
+    .marcas-headline {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .logos-marquee-wrapper { overflow: hidden; }
+
+    .logos-row { display: flex; padding: 10px 0; }
+
+    .logos-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      animation: mq-left 36s linear infinite;
+    }
+    .logos-track.rev { animation: mq-right 36s linear infinite; }
+
+    .logo-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-item img {
+      height: 28px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.28;
+      transition: opacity 0.3s, transform 0.3s;
+      display: block;
+    }
+    .logo-item:hover img { opacity: 0.85; transform: scale(1.1); }
+
+    .logo-fallback {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      white-space: nowrap;
+      transition: color 0.3s;
+      display: none;
+    }
+    .logo-item:hover .logo-fallback { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 768px) {
+      #marcas { padding: 40px 0 48px; }
+      .marcas-header { padding: 0 22px; }
+      .marcas-headline { font-size: 22px; }
+    }
+
+    /* ============================================================
+       SECTION — PROVAS SOCIAIS
+    ============================================================ */
+    #provas { padding: 90px 80px; }
+
+    .provas-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .provas-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .provas-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 17px;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .provas-grid {
+      columns: 4;
+      column-gap: 14px;
+    }
+
+    .prova-item {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: #1A1A1A;
+      cursor: pointer;
+    }
+    .prova-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .prova-item:hover::after { opacity: 1; }
+
+    .prova-item img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .prova-item:hover img { transform: scale(1.04); }
+
+    .prova-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 14px 13px;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 100%);
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    @media (max-width: 1100px) {
+      .provas-grid { columns: 3; }
+    }
+    @media (max-width: 768px) {
+      #provas { padding: 70px 22px; }
+      .provas-title { font-size: 30px; }
+      .provas-grid { columns: 2; }
+    }
+
+    /* ============================================================
+       SECTION 7 — COMO FUNCIONA
+    ============================================================ */
+    #como-funciona {
+      padding: 100px 80px;
+      text-align: center;
+    }
+
+    .funciona-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.12;
+      max-width: 740px;
+      margin: 0 auto 54px;
+      letter-spacing: -0.9px;
+    }
+
+    .steps-wrap { overflow: hidden; }
+
+    .steps-track {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .step-card {
+      background: #181818;
+      border-radius: 24px;
+      width: 196px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    .step-img {
+      height: 330px;
+      overflow: hidden;
+    }
+    .step-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .step-label {
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #E8947A;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 4px;
+    }
+    .step-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* ============================================================
+       SECTION 8 — DEPOIMENTOS
+    ============================================================ */
+    #depoimentos { padding: 100px 80px; }
+
+    .depo-headline {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.18;
+      margin-bottom: 60px;
+      letter-spacing: -0.9px;
+    }
+
+    .depo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .depo-card {
+      background: #1A1A1A;
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .depo-stars { color: #E8947A; font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+
+    .depo-text {
+      font-size: 14px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .depo-author { display: flex; align-items: center; gap: 12px; }
+    .depo-author img {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .depo-name { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); }
+    .depo-handle { font-size: 12px; color: rgba(255,255,255,0.38); }
+
+    /* instagram-style comment */
+    .ig-card {
+      background: #1A1A1A;
+      border-radius: 22px;
+      padding: 22px 26px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .ig-header { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+    .ig-header img {
+      width: 34px; height: 34px;
+      border-radius: 50%; object-fit: cover;
+    }
+    .ig-user { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); }
+    .ig-comment { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.6; margin-bottom: 12px; }
+    .ig-actions { display: flex; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.38); }
+
+    /* brand side box */
+    .depo-brand {
+      background: #1A1A1A;
+      border-radius: 22px;
+      padding: 36px 32px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+
+    .depo-brand-logo {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .depo-brand p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SECTION 9 — STORIES / TRANSITION
+    ============================================================ */
+    #stories {
+      padding: 90px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stories-deco {
+      position: absolute;
+      font-size: 160px;
+      font-weight: 900;
+      color: #141414;
+      pointer-events: none;
+      user-select: none;
+    }
+    .stories-deco.right { right: -30px; top: 10px; }
+    .stories-deco.left  { left: -30px; bottom: -40px; }
+
+    .stories-title {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.1;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      letter-spacing: -1.2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stories-sub {
+      color: rgba(255,255,255,0.62);
+      font-size: 18px;
+      max-width: 580px;
+      margin: 0 auto 28px;
+      line-height: 1.68;
+      position: relative; z-index: 1;
+    }
+
+    .stories-transition {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.42);
+      position: relative; z-index: 1;
+    }
+
+    /* ============================================================
+       SECTION 10 — PRICING
+    ============================================================ */
+    #pricing { padding: 60px 80px 100px; }
+
+    .pricing-grid {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 44px 40px;
+      color: #1A1A1A;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .price-card.best-card { border-color: #A8E6B8; }
+
+    .price-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .pbadge {
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pbadge.pink   { background: #F2C0D0; color: #C96A85; }
+    .pbadge.green  { background: #A8E6B8; color: #2A6E3F; }
+    .pbadge.gray   { background: #ECECEC; color: #666; }
+
+    .price-plan { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+
+    .price-val {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .price-val sup {
+      font-size: 22px;
+      font-weight: 600;
+      vertical-align: top;
+      margin-top: 10px;
+      display: inline-block;
+      letter-spacing: 0;
+    }
+    .price-period {
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(26,26,26,0.45);
+      margin-bottom: 20px;
+    }
+    .price-desc {
+      font-size: 14px;
+      color: rgba(26,26,26,0.58);
+      line-height: 1.65;
+      margin-bottom: 30px;
+    }
+
+    .btn-price {
+      background: linear-gradient(135deg, #D27B9A 0%, #C96A85 100%);
+      border-radius: 100px;
+      padding: 15px 24px;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-price:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(210,123,154,0.38);
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .sec-logo {
+      font-size: 13px;
+      font-weight: 800;
+      color: rgba(26,26,26,0.5);
+    }
+    .sec-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .sec-pill {
+      font-size: 11px;
+      color: rgba(26,26,26,0.5);
+      background: rgba(0,0,0,0.07);
+      border-radius: 100px;
+      padding: 3px 10px;
+    }
+
+    /* ============================================================
+       SECTION 11 — SOBRE A EXPERT
+    ============================================================ */
+    #sobre { padding: 100px 80px; }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.9px;
+      margin-bottom: 24px;
+    }
+
+    .sobre-bio {
+      color: rgba(255,255,255,0.62);
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    /* expert photo frame */
+    .expert-frame {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    /* glow blob behind the photo */
+    .expert-glow {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 420px; height: 420px;
+      background: radial-gradient(ellipse at center, #F2A7C3 0%, #E8947A 40%, transparent 72%);
+      border-radius: 50%;
+      opacity: 0.38;
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* soft floor shadow */
+    .expert-floor {
+      position: absolute;
+      bottom: -12px; left: 50%;
+      transform: translateX(-50%);
+      width: 70%; height: 28px;
+      background: radial-gradient(ellipse at center, rgba(232,148,122,0.55) 0%, transparent 72%);
+      filter: blur(14px);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* floating deco ring */
+    .expert-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(232,148,122,0.28);
+      pointer-events: none;
+      animation: ring-pulse 4s ease-in-out infinite;
+    }
+    .expert-ring.r1 { width: 320px; height: 320px; bottom: 40px; left: 50%; transform: translateX(-50%); }
+    .expert-ring.r2 { width: 460px; height: 460px; bottom: -30px; left: 50%; transform: translateX(-50%); animation-delay: 1.2s; border-color: rgba(210,123,154,0.16); }
+
+    @keyframes ring-pulse {
+      0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+      50%       { opacity: 1;   transform: translateX(-50%) scale(1.03); }
+    }
+
+    /* floating badges */
+    .expert-badge {
+      position: absolute;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      z-index: 3;
+      animation: float-badge 5s ease-in-out infinite;
+    }
+    .expert-badge .eb-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #6FD4D2;
+      flex-shrink: 0;
+    }
+    .expert-badge.eb1 { top: 28px; left: -10px; animation-delay: 0s; }
+    .expert-badge.eb2 { top: 100px; right: -24px; animation-delay: 1.4s; }
+    .expert-badge.eb3 { bottom: 80px; left: -18px; animation-delay: 0.7s; }
+
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .expert-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      filter: drop-shadow(0 32px 56px rgba(0,0,0,0.38));
+    }
+
+    .expert-circles {
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 200px; height: 200px;
+      border: 55px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .expert-circles::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border: 40px solid rgba(255,255,255,0.06);
+      border-radius: 50%;
+      top: -75px; left: -75px;
+    }
+
+    /* ============================================================
+       SECTION 12 — FAQ
+    ============================================================ */
+    #faq { padding: 100px 80px; }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .faq-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.9px;
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: #1A1A1A;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .faq-question:hover .faq-q-text { color: #fff; }
+
+    .faq-num {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #E8947A, #D27B9A);
+      border-radius: 100px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .faq-q-text {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.45;
+      transition: color 0.2s;
+    }
+
+    .faq-arrow {
+      font-size: 16px;
+      color: rgba(255,255,255,0.38);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    .faq-answer-inner {
+      padding: 0 26px 22px 74px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.72;
+    }
+
+    /* ============================================================
+       SECTION 13 — FOOTER
+    ============================================================ */
+    #footer { padding: 40px 36px 0; }
+
+    .footer-card {
+      background: #F5F0EE;
+      border-radius: 32px 32px 0 0;
+      padding: 72px 60px;
+      text-align: center;
+      color: #1A1A1A;
+    }
+
+    .footer-logo {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .footer-logo .dot { color: #E8947A; }
+
+    .footer-msg {
+      color: rgba(26,26,26,0.58);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-email {
+      color: #C96A85;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 16px;
+      display: inline-block;
+      margin-bottom: 32px;
+    }
+    .footer-email:hover { text-decoration: underline; }
+
+    .footer-divider {
+      width: 56px; height: 2px;
+      background: rgba(0,0,0,0.1);
+      margin: 0 auto 22px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(26,26,26,0.38);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      #hero { padding: 0 48px 70px; }
+      .hero-left h1 { font-size: 44px; }
+      .hero-body { gap: 40px; }
+      .hero-img-wrap { width: 340px; height: 430px; }
+
+      .section-card { margin: 0 22px; padding: 60px 40px; }
+      .metricas-inner { padding: 55px 40px; }
+      #metricas { padding: 80px 22px 0; }
+
+      #transicao, #produto, #como-funciona,
+      #depoimentos, #stories, #pricing, #sobre, #faq {
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+
+      .produto-grid, .sobre-grid { gap: 50px; }
+      .trans-title { font-size: 38px; }
+    }
+
+    @media (max-width: 768px) {
+      #hero { padding: 0 22px 60px; min-height: auto; }
+      .hero-nav { padding: 22px 0; }
+      .hero-body { grid-template-columns: 1fr; gap: 36px; }
+      .hero-right { order: -1; }
+      .hero-img-wrap { width: 280px; height: 360px; margin: 0 auto; }
+      .hero-left h1 { font-size: 34px; }
+      .hero-shape-bg { display: none; }
+      .sticker.s2, .sticker.s3 { display: none; }
+      .sticker.s1 { left: 0; }
+      .sticker.s4 { right: -10px; }
+      .deco-big { display: none; }
+
+      .section-card { margin: 0 14px; padding: 46px 26px; }
+
+      .dor-cards { grid-template-columns: 1fr; }
+      .dif-cards { grid-template-columns: 1fr; }
+      .benefit-cards { grid-template-columns: 1fr; }
+
+      .produto-grid, .sobre-grid { grid-template-columns: 1fr; gap: 36px; }
+      .expert-frame { padding-top: 20px; }
+      .expert-badge.eb2 { right: 0; }
+      .expert-badge.eb3 { left: 0; }
+      .expert-ring.r1 { width: 260px; height: 260px; }
+      .expert-ring.r2 { width: 360px; height: 360px; }
+
+      .metricas-inner { grid-template-columns: 1fr; gap: 36px; }
+      #metricas { padding: 60px 14px 0; }
+
+      .met-left { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .met-left h3 { font-size: 22px; }
+      .met-right h2 { font-size: 26px; }
+
+      .trans-title { font-size: 30px; }
+      .trans-sub { font-size: 16px; }
+      .gallery-scroll { margin: 0 -22px; }
+      .gallery-track { padding: 0 22px; }
+
+      .produto-title { font-size: 32px; }
+      .funciona-title { font-size: 30px; }
+      .stories-title { font-size: 32px; }
+      .faq-title { font-size: 32px; }
+      .depo-headline { font-size: 30px; }
+
+      .depo-grid { grid-template-columns: 1fr; }
+      .depo-brand { grid-column: auto; grid-row: auto; }
+
+      .pricing-grid { grid-template-columns: 1fr; }
+
+      .steps-track { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 12px; }
+      .step-card { width: 166px; }
+      .step-img { height: 270px; }
+
+      #transicao, #produto, #como-funciona,
+      #depoimentos, #stories, #pricing, #sobre, #faq {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .dif-title, .dor-title { font-size: 28px; }
+
+      .footer-card { padding: 50px 28px; border-radius: 24px 24px 0 0; }
+      #footer { padding: 28px 14px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     SECTION 1 — HERO
+================================================================ -->
+<section id="hero">
+  <!-- Decorative large bg letter -->
+  <div class="deco-big" style="bottom:-30px; left:-16px; opacity:0.6;">UGC</div>
+
+  <!-- Navbar -->
+  <nav class="hero-nav">
+    <div class="hero-logo">UGC Creators<span class="dot">.</span></div>
+    <a href="#pricing" class="btn-cta" style="font-size:14px;padding:12px 26px;">
+      Começar agora <span class="arrow">→</span>
+    </a>
+  </nav>
+
+  <!-- Body -->
+  <div class="hero-body">
+
+    <!-- Left -->
+    <div class="hero-left scroll-left">
+      <h1>
+        Aprenda a monetizar
+        <span class="coral">sem precisar aparecer,</span>
+        criando vídeos que vendem
+        <span class="teal">com IA.</span>
+      </h1>
+      <p>
+        Construa sua carreira como UGC Creator e trabalhe com as
+        <strong>maiores marcas do mercado</strong> —
+        de forma simples, do seu jeito e
+        <strong>sem precisar mostrar o rosto.</strong>
+      </p>
+      <div class="hero-cta-row">
+        <a href="#pricing" class="btn-cta">
+          Quero construir minha carreira UGC! <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="hero-right scroll-right">
+      <div class="hero-shape-bg"></div>
+
+      <div class="hero-img-wrap">
+        <img src="images/nf/ph-01.jpeg" alt="Expert UGC Creator">
+
+        <div class="sticker s1"><span class="e">🤖</span> IA + UGC</div>
+        <div class="sticker s2"><span class="e">⭐</span> Sem aparecer</div>
+        <div class="sticker s3"><span class="e">💰</span> Fatura online</div>
+        <div class="sticker s4"><span class="e">🎬</span> Vídeos que vendem</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 2 — DOR (card claro)
+================================================================ -->
+<section id="dor">
+  <div class="section-card scroll-bottom">
+
+    <div class="dor-icon-row">
+      <div class="dark-pill-icon">🎥</div>
+      <div class="brand-tags">
+        <span class="brand-tag">📲 Reels</span>
+        <span class="brand-tag">🎵 TikTok</span>
+        <span class="brand-tag">▶️ YouTube</span>
+        <span class="brand-tag">📷 Instagram</span>
+      </div>
+    </div>
+
+    <h2 class="dor-title">
+      Você quer trabalhar com
+      <strong>criação de conteúdo para marcas</strong>,
+      mas na hora de começar, trava:
+    </h2>
+
+    <div class="dor-cards">
+      <div class="dor-card">
+        <div class="dor-card-icon">📸</div>
+        <h3>Não sabe como abordar marcas para fechar parcerias.</h3>
+      </div>
+      <div class="dor-card">
+        <div class="dor-card-icon">⏱️</div>
+        <h3>Não sabe que equipamentos usar ou como gravar direito.</h3>
+      </div>
+      <div class="dor-card">
+        <div class="dor-card-icon">📅</div>
+        <h3>Fica procrastinando porque não sabe por onde começar.</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Marquee Rosa — 2 faixas em direções opostas -->
+  <div class="marquee-wrapper pink-bg">
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <!-- 16 itens + 16 cópias = loop perfeito -->
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <!-- duplicata para loop -->
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+      </div>
+    </div>
+    <div class="marquee-row">
+      <div class="marquee-track rev">
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+        <span class="marquee-item">ugc creators.<span class="mq-dot"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 3 — TRANSIÇÃO / AMPLIFICAÇÃO
+================================================================ -->
+<section id="transicao">
+  <!-- Avatar stack -->
+  <div class="avatar-stack scroll-top">
+    <!--  Substitua pelos avatares reais das alunas -->
+    <img src="https://picsum.photos/seed/av1/44/44" alt="Aluna">
+    <img src="https://picsum.photos/seed/av2/44/44" alt="Aluna">
+    <img src="https://picsum.photos/seed/av3/44/44" alt="Aluna">
+    <img src="https://picsum.photos/seed/av4/44/44" alt="Aluna">
+    <img src="https://picsum.photos/seed/av5/44/44" alt="Aluna">
+    <img src="https://picsum.photos/seed/av6/44/44" alt="Aluna">
+  </div>
+  <div class="trans-logo">UGC Creators.</div>
+
+  <h2 class="trans-title scroll-bottom">
+    Milhares de mulheres querem monetizar,
+    mas travam por
+    <span class="gradient-text">não saber como usar a IA</span>
+    a seu favor.
+  </h2>
+
+  <p class="trans-sub">
+    E se existisse um método que te ensina a criar vídeos que vendem
+    <strong>sem precisar aparecer,</strong>
+    usando inteligência artificial de forma simples —
+    <strong>e ainda te conecta com as maiores marcas do mercado?</strong>
+  </p>
+
+  <!-- Gallery carousel -->
+  <div class="gallery-scroll">
+    <div class="gallery-track">
+      <div class="gallery-item"><img src="images/novas/nv-06.jpeg" alt="YSL Beauté"></div>
+      <div class="gallery-item"><img src="images/novas/nv-02.jpeg" alt="Shakira Perfume"></div>
+      <div class="gallery-item"><img src="images/novas/nv-04.jpeg" alt="Rolex Emirates"></div>
+      <div class="gallery-item"><img src="images/novas/nv-08.jpeg" alt="La Roche-Posay"></div>
+      <div class="gallery-item"><img src="images/novas/nv-09.jpeg" alt="Beleza na Web"></div>
+      <div class="gallery-item"><img src="images/novas/nv-01.jpeg" alt="Adidas"></div>
+      <div class="gallery-item"><img src="images/novas/nv-07.jpeg" alt="Lifestyle"></div>
+      <div class="gallery-item"><img src="images/novas/nv-03.jpeg" alt="Evento"></div>
+      <!-- duplicatas para loop -->
+      <div class="gallery-item"><img src="images/novas/nv-06.jpeg" alt="YSL Beauté"></div>
+      <div class="gallery-item"><img src="images/novas/nv-02.jpeg" alt="Shakira Perfume"></div>
+      <div class="gallery-item"><img src="images/novas/nv-04.jpeg" alt="Rolex Emirates"></div>
+      <div class="gallery-item"><img src="images/novas/nv-08.jpeg" alt="La Roche-Posay"></div>
+      <div class="gallery-item"><img src="images/novas/nv-09.jpeg" alt="Beleza na Web"></div>
+      <div class="gallery-item"><img src="images/novas/nv-01.jpeg" alt="Adidas"></div>
+      <div class="gallery-item"><img src="images/novas/nv-07.jpeg" alt="Lifestyle"></div>
+      <div class="gallery-item"><img src="images/novas/nv-03.jpeg" alt="Evento"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 4 — O QUE É O PRODUTO
+================================================================ -->
+<section id="produto">
+  <div class="produto-grid">
+
+    <!-- Left -->
+    <div class="scroll-left">
+      <span class="section-badge">O que é o método</span>
+
+      <h2 class="produto-title">
+        O método que te ensina a
+        <span class="coral">monetizar sem aparecer</span>
+        criando vídeos com
+        <span class="teal">IA para as maiores marcas.</span>
+      </h2>
+
+      <p class="produto-sub">
+        Com aulas práticas e uso estratégico de
+        <strong style="color:#F2A7C3;">inteligência artificial,</strong>
+        você vai do zero à sua primeira carreira UGC —
+        <strong style="color:#F2A7C3;">simples, direto e sem precisar mostrar o rosto.</strong>
+      </p>
+
+      <div class="benefit-cards">
+        <div class="benefit-card">
+          <div class="benefit-check">✓</div>
+          <h4>IA para criar roteiros e vídeos que convertem</h4>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-check">✓</div>
+          <h4>Trabalhe sem aparecer nas câmeras</h4>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-check">✓</div>
+          <h4>Acesse as maiores marcas do mercado</h4>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-check">✓</div>
+          <h4>Do zero ao primeiro contrato em semanas</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: phone + rotating badge -->
+    <div class="produto-right scroll-right">
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <!--  Substitua pelo screenshot real da plataforma -->
+        <img src="https://picsum.photos/seed/platform/252/510" alt="Plataforma UGC Creators">
+      </div>
+
+      <!-- Rotating SVG badge -->
+      <div class="badge-rotat">
+        <svg width="118" height="118" viewBox="0 0 118 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="59" cy="59" r="56" stroke="#E8947A" stroke-width="1" opacity="0.3"/>
+          <circle cx="59" cy="59" r="22" fill="#E8947A"/>
+          <text font-size="9" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" fill="#E8947A" letter-spacing="2.5">
+            <textPath href="#rp">UGC CREATORS • MÉTODO • </textPath>
+          </text>
+          <defs>
+            <path id="rp" d="M 59,59 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"/>
+          </defs>
+          <text x="59" y="64" text-anchor="middle" font-size="18" fill="white">🎬</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 5 — DIFERENCIAIS (card claro)
+================================================================ -->
+<section id="diferenciais">
+  <div class="section-card scroll-bottom">
+
+    <div class="dif-top-row">
+      <div class="dif-icon-box">✦</div>
+      <div class="brand-tags">
+        <span class="brand-tag">🎯 Nichos</span>
+        <span class="brand-tag">📝 Scripts</span>
+        <span class="brand-tag">🏆 Contratos</span>
+      </div>
+    </div>
+
+    <h2 class="dif-title">
+      Esqueça os cursos genéricos que não te ensinam a
+      <span style="color:#E8947A;">fechar contratos reais.</span>
+    </h2>
+    <p class="dif-sub">
+      O UGC Creators foi feito para a realidade brasileira, pensado nos nichos que mais contratam criadores.
+    </p>
+
+    <div class="dif-cards">
+      <div class="dif-card c-blue">
+        <div class="dif-card-icon">✎</div>
+        <h3>Crie seu portfólio UGC com fontes únicas, hooks irresistíveis e formatos que convertem.</h3>
+        <div class="dif-card-img">
+          <!--  Substitua pelo screenshot real do portfólio -->
+          <img src="https://picsum.photos/seed/dif1/400/150" alt="Portfólio UGC">
+        </div>
+      </div>
+      <div class="dif-card c-peach">
+        <div class="dif-card-icon">🔍</div>
+        <h3>Scripts prontos, aba de nichos, trocas de formato, tutoriais no UGC Academy.</h3>
+        <div class="dif-card-img">
+          <!--  Substitua pelo screenshot real do Academy -->
+          <img src="https://picsum.photos/seed/dif2/400/150" alt="UGC Academy">
+        </div>
+      </div>
+      <div class="dif-card c-pink">
+        <div class="dif-card-icon">❤</div>
+        <h3>Cada aula foi criada com estratégia para refletir o estilo que as marcas adoram contratar.</h3>
+        <div class="dif-card-img">
+          <!--  Substitua pelo screenshot real das aulas -->
+          <img src="https://picsum.photos/seed/dif3/400/150" alt="Estratégia de aulas">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Marquee teal (escuro) -->
+  <div class="marquee-wrapper dark-bg">
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+        <span class="marquee-item teal-text">ugc creators.<span class="mq-dot teal-dot"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 6 — PROVA SOCIAL / MÉTRICAS (card claro)
+================================================================ -->
+<section id="metricas">
+  <div class="metricas-inner scroll-bottom">
+
+    <div class="met-left">
+      <div class="avatars-h">
+        <!--  Substitua pelos avatares reais -->
+        <img src="https://picsum.photos/seed/m1/50/50" alt="Aluna">
+        <img src="https://picsum.photos/seed/m2/50/50" alt="Aluna">
+        <img src="https://picsum.photos/seed/m3/50/50" alt="Aluna">
+        <img src="https://picsum.photos/seed/m4/50/50" alt="Aluna">
+        <img src="https://picsum.photos/seed/m5/50/50" alt="Aluna">
+      </div>
+      <div>
+        <h3>
+          Mais de
+          <span style="color:#E8947A;">5 mil alunas ativas</span>
+          já fecharam seus primeiros contratos UGC com a gente!
+        </h3>
+      </div>
+    </div>
+
+    <div class="met-right">
+      <h2>
+        Tudo isso com
+        <span style="color:#E8947A;">autenticidade</span>,
+        praticidade e
+        <span style="color:#D27B9A;">resultados reais.</span>
+      </h2>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION — MARCAS PARCEIRAS
+================================================================ -->
+<!-- ================================================================
+     SECTION 7 — COMO FUNCIONA
+================================================================ -->
+<section id="como-funciona">
+  <span class="section-badge scroll-top">Método em funcionamento</span>
+
+  <h2 class="funciona-title scroll-bottom">
+    Veja como é simples criar
+    <span class="teal">vídeos que vendem com IA</span>
+    e fechar seu primeiro contrato com uma marca.
+  </h2>
+
+  <div class="steps-wrap">
+    <div class="steps-track">
+      <div class="step-card scroll-bottom" style="transition-delay:0.04s">
+        <div class="step-img">
+          <!--  Substitua pelo screenshot real do passo 1 -->
+          <img src="images/nf/ph-01.jpeg" alt="Escolhendo o nicho">
+        </div>
+        <div class="step-label">
+          <div class="step-num">Passo 01</div>
+          <div class="step-name">Escolhendo o nicho</div>
+        </div>
+      </div>
+
+      <div class="step-card scroll-bottom" style="transition-delay:0.1s">
+        <div class="step-img">
+          <!--  Substitua pelo screenshot real do passo 2 -->
+          <img src="images/nf/ph-08.jpeg" alt="Usando o script pronto">
+        </div>
+        <div class="step-label">
+          <div class="step-num">Passo 02</div>
+          <div class="step-name">Usando o script pronto</div>
+        </div>
+      </div>
+
+      <div class="step-card scroll-bottom" style="transition-delay:0.16s">
+        <div class="step-img">
+          <!--  Substitua pelo screenshot real do passo 3 -->
+          <img src="images/nf/ph-09.jpeg" alt="Gravando o vídeo">
+        </div>
+        <div class="step-label">
+          <div class="step-num">Passo 03</div>
+          <div class="step-name">Gravando o vídeo</div>
+        </div>
+      </div>
+
+      <div class="step-card scroll-bottom" style="transition-delay:0.22s">
+        <div class="step-img">
+          <!--  Substitua pelo screenshot real do passo 4 -->
+          <img src="images/nf/ph-12.jpeg" alt="Editando no app">
+        </div>
+        <div class="step-label">
+          <div class="step-num">Passo 04</div>
+          <div class="step-name">Editando no app</div>
+        </div>
+      </div>
+
+      <div class="step-card scroll-bottom" style="transition-delay:0.28s">
+        <div class="step-img">
+          <!--  Substitua pelo screenshot real do passo 5 -->
+          <img src="images/nf/ph-10.jpeg" alt="Enviando para a marca">
+        </div>
+        <div class="step-label">
+          <div class="step-num">Passo 05</div>
+          <div class="step-name">Enviando para a marca</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 8 — DEPOIMENTOS
+================================================================ -->
+<section id="depoimentos">
+  <h2 class="depo-headline scroll-bottom">
+    Mais de <span class="coral">5 mil criadoras</span> já fecharam<br>
+    seus primeiros contratos UGC.
+  </h2>
+
+  <div class="depo-grid">
+
+    <!-- Card 1 (col 1, row 1) -->
+    <div class="depo-card scroll-bottom" style="grid-column:1;grid-row:1;transition-delay:0.05s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Fechei meu primeiro contrato em 2 semanas! A Helena ensina de um jeito tão prático que qualquer pessoa consegue. Recomendo demais!"</p>
+      <div class="depo-author">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d1/38/38" alt="Ana Carla">
+        <div>
+          <div class="depo-name">Ana Carla M.</div>
+          <div class="depo-handle">@anacarlaugc</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 (col 2, row 1) -->
+    <div class="depo-card scroll-bottom" style="grid-column:2;grid-row:1;transition-delay:0.1s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Nunca imaginei que conseguiria trabalhar de casa criando conteúdo. Os scripts já me ajudaram a fechar 3 marcas em um mês!"</p>
+      <div class="depo-author">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d2/38/38" alt="Beatriz">
+        <div>
+          <div class="depo-name">Beatriz S.</div>
+          <div class="depo-handle">@biahugccreator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand box (col 3, rows 1–2) -->
+    <div class="depo-brand scroll-right" style="transition-delay:0.08s">
+      <div class="depo-brand-logo">UGC Creators<span class="dot" style="color:#E8947A">.</span></div>
+      <p>
+        Somos + de
+        <strong style="color:#E8947A;">5 mil alunas ativas</strong>
+        e agora é sua vez de fazer parte dessa comunidade de UGC Creators.
+      </p>
+      <a href="#pricing" class="btn-cta" style="font-size:14px;justify-content:center;">
+        Quero entrar agora <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <!-- IG comment 1 (col 1, row 2) -->
+    <div class="ig-card scroll-bottom" style="grid-column:1;grid-row:2;transition-delay:0.14s">
+      <div class="ig-header">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d3/34/34" alt="Marina">
+        <div class="ig-user">@marinaugccreator</div>
+      </div>
+      <p class="ig-comment">
+        Gente, fechei meu primeiro contrato UGC de R$800 essa semana! O módulo de prospecção do UGC Creators foi TUDO. Obrigada @ugccreators 🙌
+      </p>
+      <div class="ig-actions">
+        <span>❤️ 247 curtidas</span>
+        <span>💬 38 comentários</span>
+      </div>
+    </div>
+
+    <!-- Card 3 (col 2, row 2) -->
+    <div class="depo-card scroll-bottom" style="grid-column:2;grid-row:2;transition-delay:0.2s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Agora sei exatamente como abordar uma marca e não fico mais com medo. O módulo de prospecção mudou minha vida!"</p>
+      <div class="depo-author">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d4/38/38" alt="Camila">
+        <div>
+          <div class="depo-name">Camila R.</div>
+          <div class="depo-handle">@camilaugcbrasil</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IG comment 2 (col 1, row 3) -->
+    <div class="ig-card scroll-bottom" style="grid-column:1;grid-row:3;transition-delay:0.24s">
+      <div class="ig-header">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d5/34/34" alt="Joana">
+        <div class="ig-user">@joanacreatora</div>
+      </div>
+      <p class="ig-comment">
+        Não precisa de seguidores, não precisa de câmera profissional. Só o celular e o método. Já estou na minha 4ª marca! 🎬✨
+      </p>
+      <div class="ig-actions">
+        <span>❤️ 189 curtidas</span>
+        <span>💬 24 comentários</span>
+      </div>
+    </div>
+
+    <!-- Card 4 (col 2, row 3) -->
+    <div class="depo-card scroll-bottom" style="grid-column:2;grid-row:3;transition-delay:0.3s">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Em 30 dias aprendi a gravar, editar e prospectar. Hoje tenho 2 contratos fixos mensais e trabalho do meu quarto!"</p>
+      <div class="depo-author">
+        <!--  Substitua pelo avatar real -->
+        <img src="https://picsum.photos/seed/d6/38/38" alt="Larissa">
+        <div>
+          <div class="depo-name">Larissa F.</div>
+          <div class="depo-handle">@laricreatorugc</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION — MARCAS (logo carousel)
+================================================================ -->
+<section id="marcas">
+  <div class="marcas-header scroll-bottom">
+    <p class="marcas-eyebrow">Portfólio</p>
+    <h2 class="marcas-headline">
+      Já criei para marcas que <span class="coral">você conhece</span>
+    </h2>
+  </div>
+
+  <div class="logos-marquee-wrapper">
+    <!-- Faixa 1 — esquerda -->
+    <div class="logos-row">
+      <div class="logos-track">
+        <span class="logo-item"><img src="images/logos/boca-rosa.svg" alt="Boca Rosa Beauty"></span>
+        <span class="logo-item"><img src="images/logos/lola.svg" alt="Lola Cosméticos"></span>
+        <span class="logo-item"><img src="images/logos/ysl.svg" alt="YSL Beauty"></span>
+        <span class="logo-item"><img src="images/logos/dove.svg" alt="Dove"></span>
+        <span class="logo-item"><img src="images/logos/mantecorp.svg" alt="Mantecorp Skincare"></span>
+        <span class="logo-item"><img src="images/logos/loreal.svg" alt="L'Oréal Group"></span>
+        <span class="logo-item"><img src="images/logos/beleza-na-web.svg" alt="Beleza Na Web"></span>
+        <span class="logo-item"><img src="images/logos/jimmy-choo.svg" alt="Jimmy Choo"></span>
+        <span class="logo-item"><img src="images/logos/loccitane.svg" alt="L'Occitane au Brésil"></span>
+        <span class="logo-item"><img src="images/logos/bioextratus.svg" alt="Bioextratus"></span>
+        <span class="logo-item"><img src="images/logos/mercado-livre.svg" alt="Mercado Livre"></span>
+        <span class="logo-item"><img src="images/logos/carmed.svg" alt="Carmed"></span>
+        <span class="logo-item"><img src="images/logos/coach.svg" alt="Coach"></span>
+        <!-- duplicata loop -->
+        <span class="logo-item"><img src="images/logos/boca-rosa.svg" alt="Boca Rosa Beauty"></span>
+        <span class="logo-item"><img src="images/logos/lola.svg" alt="Lola Cosméticos"></span>
+        <span class="logo-item"><img src="images/logos/ysl.svg" alt="YSL Beauty"></span>
+        <span class="logo-item"><img src="images/logos/dove.svg" alt="Dove"></span>
+        <span class="logo-item"><img src="images/logos/mantecorp.svg" alt="Mantecorp Skincare"></span>
+        <span class="logo-item"><img src="images/logos/loreal.svg" alt="L'Oréal Group"></span>
+        <span class="logo-item"><img src="images/logos/beleza-na-web.svg" alt="Beleza Na Web"></span>
+        <span class="logo-item"><img src="images/logos/jimmy-choo.svg" alt="Jimmy Choo"></span>
+        <span class="logo-item"><img src="images/logos/loccitane.svg" alt="L'Occitane au Brésil"></span>
+        <span class="logo-item"><img src="images/logos/bioextratus.svg" alt="Bioextratus"></span>
+        <span class="logo-item"><img src="images/logos/mercado-livre.svg" alt="Mercado Livre"></span>
+        <span class="logo-item"><img src="images/logos/carmed.svg" alt="Carmed"></span>
+        <span class="logo-item"><img src="images/logos/coach.svg" alt="Coach"></span>
+      </div>
+    </div>
+    <!-- Faixa 2 — direita -->
+    <div class="logos-row">
+      <div class="logos-track rev">
+        <span class="logo-item"><img src="images/logos/sonho-dos-pes.svg" alt="Sonho dos Pés"></span>
+        <span class="logo-item"><img src="images/logos/beleza-brasileira.svg" alt="Beleza Brasileira"></span>
+        <span class="logo-item"><img src="images/logos/wet-n-wild.svg" alt="Wet n' Wild"></span>
+        <span class="logo-item"><img src="images/logos/redken.svg" alt="Redken"></span>
+        <span class="logo-item"><img src="images/logos/la-roche-posay.svg" alt="La Roche-Posay"></span>
+        <span class="logo-item"><img src="images/logos/shopee.svg" alt="Shopee"></span>
+        <span class="logo-item"><img src="images/logos/bye-bad.svg" alt="Bye Bad"></span>
+        <span class="logo-item"><img src="images/logos/hidratei.svg" alt="Hidratei"></span>
+        <span class="logo-item"><img src="images/logos/rio-fashion-week.svg" alt="Rio Fashion Week"></span>
+        <span class="logo-item"><img src="images/logos/rolex.svg" alt="Rolex"></span>
+        <span class="logo-item"><img src="images/logos/shakira.svg" alt="Shakira Perfumes"></span>
+        <span class="logo-item"><img src="images/logos/philipp-plein.svg" alt="Philipp Plein"></span>
+        <!-- duplicata loop -->
+        <span class="logo-item"><img src="images/logos/sonho-dos-pes.svg" alt="Sonho dos Pés"></span>
+        <span class="logo-item"><img src="images/logos/beleza-brasileira.svg" alt="Beleza Brasileira"></span>
+        <span class="logo-item"><img src="images/logos/wet-n-wild.svg" alt="Wet n' Wild"></span>
+        <span class="logo-item"><img src="images/logos/redken.svg" alt="Redken"></span>
+        <span class="logo-item"><img src="images/logos/la-roche-posay.svg" alt="La Roche-Posay"></span>
+        <span class="logo-item"><img src="images/logos/shopee.svg" alt="Shopee"></span>
+        <span class="logo-item"><img src="images/logos/bye-bad.svg" alt="Bye Bad"></span>
+        <span class="logo-item"><img src="images/logos/hidratei.svg" alt="Hidratei"></span>
+        <span class="logo-item"><img src="images/logos/rio-fashion-week.svg" alt="Rio Fashion Week"></span>
+        <span class="logo-item"><img src="images/logos/rolex.svg" alt="Rolex"></span>
+        <span class="logo-item"><img src="images/logos/shakira.svg" alt="Shakira Perfumes"></span>
+        <span class="logo-item"><img src="images/logos/philipp-plein.svg" alt="Philipp Plein"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION — PROVAS SOCIAIS
+================================================================ -->
+<section id="provas">
+  <div class="provas-header">
+    <span class="section-badge scroll-top">Provas reais</span>
+    <h2 class="provas-title scroll-bottom">
+      Contratos reais, <span class="coral">experiências reais</span>
+    </h2>
+    <p class="provas-sub">Uma parte do que acontece quando você domina o UGC e começa a ser requisitada pelas maiores marcas.</p>
+  </div>
+
+  <div class="provas-grid">
+    <div class="prova-item scroll-fade" style="transition-delay:0.02s">
+      <img src="images/ps/ps-01.jpeg" alt="Proposta de parceria de marca">
+      <div class="prova-label">Proposta de parceria</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.06s">
+      <img src="images/ps/ps-09.jpeg" alt="Evento NFL">
+      <div class="prova-label">Evento de marca — NFL</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.10s">
+      <img src="images/ps/ps-04.jpeg" alt="Kit recebido Lancôme">
+      <div class="prova-label">Kit recebido — Lancôme</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.14s">
+      <img src="images/ps/ps-02.jpeg" alt="Convite Philipp Plein Couture 2026">
+      <div class="prova-label">Convite — Philipp Plein Couture 2026</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.04s">
+      <img src="images/ps/ps-10.jpeg" alt="Evento Braé">
+      <div class="prova-label">Evento de marca — Braé</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.08s">
+      <img src="images/ps/ps-07.jpeg" alt="Kit recebido Vizzela">
+      <div class="prova-label">Kit recebido — Vizzela</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.12s">
+      <img src="images/ps/ps-11.jpeg" alt="Rio Fashion Week 2026">
+      <div class="prova-label">Convite — Rio Fashion Week 2026</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.16s">
+      <img src="images/ps/ps-06.jpeg" alt="Viagem a trabalho">
+      <div class="prova-label">Viagem a trabalho</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.05s">
+      <img src="images/ps/ps-03.jpeg" alt="Convite Drunk Elephant">
+      <div class="prova-label">Convite — Drunk Elephant</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.09s">
+      <img src="images/ps/ps-05.jpeg" alt="Produtos recebidos">
+      <div class="prova-label">Produtos recebidos</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.13s">
+      <img src="images/ps/ps-08.jpeg" alt="Jantar evento de marca">
+      <div class="prova-label">Jantar evento de marca</div>
+    </div>
+    <div class="prova-item scroll-fade" style="transition-delay:0.17s">
+      <img src="images/ps/ps-12.jpeg" alt="Proposta marca internacional">
+      <div class="prova-label">Proposta — marca internacional</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 9 — TRANSIÇÃO PARA PRICING
+================================================================ -->
+<section id="stories">
+  <div class="stories-deco right">UGC</div>
+  <div class="stories-deco left">★</div>
+
+  <h2 class="stories-title scroll-bottom">
+    Use a IA para criar vídeos que vendem e
+    <span class="coral">seja contratada pelas maiores marcas</span>
+    sem aparecer.
+  </h2>
+
+  <p class="stories-sub">
+    Mais de 5 mil criadoras já usam o método para fechar contratos reais — de forma simples e do jeito delas.
+  </p>
+
+  <p class="stories-transition">Existe uma única forma de começar:</p>
+</section>
+
+
+<!-- ================================================================
+     SECTION 10 — PRICING
+================================================================ -->
+<section id="pricing">
+  <div class="pricing-grid">
+
+    <!-- Card único — Anual -->
+    <div class="price-card best-card scroll-bottom" style="max-width:460px;width:100%;">
+      <div class="price-badge-row">
+        <span class="pbadge green">⭐ Acesso Anual</span>
+      </div>
+      <div class="price-plan">Plano Anual</div>
+      <div class="price-val"><sup>R$</sup>497</div>
+      <div class="price-period">/ano</div>
+      <p class="price-desc">
+        Acesso completo ao método por 365 dias, com todas as aulas, scripts prontos, atualizações mensais e suporte.
+      </p>
+      <a href="#" class="btn-price">Quero começar agora →</a>
+      <div class="sec-row">
+        <span class="sec-logo">UGC.</span>
+        <div class="sec-pills">
+          <span class="sec-pill">🔒 Compra Segura</span>
+          <span class="sec-pill">✓ Satisfação Garantida</span>
+          <span class="sec-pill">🛡 Privacidade</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 11 — SOBRE A EXPERT
+================================================================ -->
+<section id="sobre">
+  <div class="sobre-grid">
+
+    <!-- Left -->
+    <div class="scroll-left">
+      <span class="section-badge">Sobre</span>
+
+      <h2 class="sobre-title">
+        Oi, eu sou a
+        <span class="teal">Helena Steiger</span>
+        e ajudar criadoras a fecharem contratos com marcas é o que me move.
+      </h2>
+
+      <p class="sobre-bio">
+        Comecei criando vídeos UGC para marcas pequenas enquanto ainda tinha emprego fixo.
+        Logo percebi que as marcas precisavam de criadoras autênticas, não de influencers com
+        milhões de seguidores. Nasceu então o método UGC Creators, para ensinar qualquer pessoa
+        a faturar com o celular criando conteúdo que converte.
+        Já são mais de 5 mil alunas que fecharam contratos reais!
+      </p>
+    </div>
+
+    <!-- Right: expert photo with effects -->
+    <div class="scroll-right">
+      <div class="expert-frame">
+        <!-- glow blob -->
+        <div class="expert-glow"></div>
+        <!-- floor shadow -->
+        <div class="expert-floor"></div>
+        <!-- rings -->
+        <div class="expert-ring r1"></div>
+        <div class="expert-ring r2"></div>
+        <!-- floating badges -->
+        <div class="expert-badge eb1"><span class="eb-dot"></span> UGC Creator</div>
+        <div class="expert-badge eb2"><span class="eb-dot" style="background:#E8947A;"></span> 5 mil alunas</div>
+        <div class="expert-badge eb3"><span class="eb-dot" style="background:#F2A7C3;"></span> Fatura online</div>
+        <!-- full-body photo (transparent bg) -->
+        <img class="expert-img" src="images/foto-sobre.png" alt="Helena Steiger — UGC Creators">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 12 — FAQ
+================================================================ -->
+<section id="faq">
+  <div class="faq-header scroll-bottom">
+    <span class="section-badge">FAQ</span>
+    <h2 class="faq-title">Perguntas Frequentes</h2>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.04s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">1</div>
+        <div class="faq-q-text">Preciso ter muitos seguidores para ser UGC Creator?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Não. UGC Creator não é influencer. Marcas contratam você pelo conteúdo que cria, não pelo tamanho do seu perfil.</div>
+      </div>
+    </div>
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.08s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">2</div>
+        <div class="faq-q-text">Funciona para quem nunca gravou um vídeo antes?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Sim. O método começa do zero e te ensina tudo: equipamento, roteiro, gravação e edição.</div>
+      </div>
+    </div>
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.12s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">3</div>
+        <div class="faq-q-text">Como funciona a assinatura?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">A assinatura oferece acesso ilimitado a todas as aulas, atualizações mensais, scripts prontos e suporte. O pagamento pode ser mensal ou anual, e você pode cancelar a qualquer momento.</div>
+      </div>
+    </div>
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.16s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">4</div>
+        <div class="faq-q-text">Posso trabalhar com qualquer nicho?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Sim! O método cobre os nichos que mais contratam UGC Creators no Brasil: beleza, moda, tech, alimentação, pets e muito mais.</div>
+      </div>
+    </div>
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.2s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">5</div>
+        <div class="faq-q-text">Preciso de equipamento profissional?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Não. Você começa com o celular que já tem. O método te ensina como usar a luz natural e apps gratuitos para criar vídeos profissionais.</div>
+      </div>
+    </div>
+
+    <div class="faq-item scroll-bottom" style="transition-delay:0.24s">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-num">6</div>
+        <div class="faq-q-text">Como consigo meus primeiros clientes?</div>
+        <div class="faq-arrow">↓</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">O método inclui um módulo inteiro de prospecção, com scripts de abordagem, onde encontrar marcas e como montar sua proposta comercial.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 13 — FOOTER (card claro arredondado)
+================================================================ -->
+<footer id="footer">
+  <div class="footer-card scroll-bottom">
+    <div class="footer-logo">UGC Creators<span class="dot">.</span></div>
+    <p class="footer-msg">Ficou com alguma dúvida? Entre em contato com nosso suporte.</p>
+    <a href="mailto:suporte@ugccreators.com.br" class="footer-email">suporte@ugccreators.com.br</a>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">Copyright &copy; UGC Creators. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+  /* ---------- Scroll animations (IntersectionObserver) ---------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ativo');
+      }
+    });
+  }, { threshold: 0.13 });
+
+  document
+    .querySelectorAll('.scroll-left, .scroll-right, .scroll-bottom, .scroll-top, .scroll-fade')
+    .forEach(el => observer.observe(el));
+
+  /* ---------- FAQ accordion ---------- */
+  function toggleFaq(questionEl) {
+    const item = questionEl.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  /* ---------- Smooth scroll polyfill for older Safari ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
